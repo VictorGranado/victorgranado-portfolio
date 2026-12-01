@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Differential Cockcroft–Walton Multiplier · Victor Stafussi Granado</title>
+<meta name="description" content="A bench high-voltage experiment: a 36-stage Cockcroft–Walton multiplier, redesigned from one continuous ladder into mirrored positive and negative 18-stage ladders, built to observe how real multipliers depart from the ideal model.">
+<meta property="og:title" content="Differential Cockcroft–Walton Multiplier · Victor Stafussi Granado">
+<meta property="og:description" content="A bench high-voltage experiment: a 36-stage Cockcroft–Walton multiplier, redesigned from one continuous ladder into mirrored positive and negative 18-stage ladders, built to observe how real multipliers depart from the ideal model.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">VG</span><span class="name-long">Victor Stafussi Granado</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+      <a href="../Victor_Granado_Resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap case-head">
+  <div class="breadcrumb"><a href="../index.html#projects">Projects</a> / Differential Cockcroft–Walton Multiplier</div>
+  <p class="eyebrow"><span class="status done">Complete · Oct 2026</span></p>
+  <h1>Differential Cockcroft–Walton Multiplier</h1>
+  <p class="lede">A bench high-voltage experiment: a 36-stage Cockcroft–Walton multiplier, redesigned from one continuous ladder into mirrored positive and negative 18-stage ladders, built to observe how real multipliers depart from the ideal model.</p>
+  <dl class="spec"><div><dt>Topology</dt><dd>Differential, 18 + 18 stages</dd></div><div><dt>Drive</dt><dd>~20 kHz HV inverter</dd></div><div><dt>Input supply</dt><dd>19 V · 3 A DC</dd></div><div><dt>Status</dt><dd>Complete · Oct 2026</dd></div><div><dt>Output</dt><dd>Not measured</dd></div><div><dt>Firmware</dt><dd>None</dd></div><div><dt>Type</dt><dd>Bench experiment</dd></div><div><dt>Role</dt><dd>Independent · sole designer</dd></div></dl>
+  <div class="case-links"><a class="btn" href="https://github.com/VictorGranado/CockCroft-Walton-Voltage-Multiplier">Repository &#8599;</a></div>
+</div>
+<div class="wrap"><figure class="figure hero-fig"><a href="../assets/img/cw-build.jpg"><img src="../assets/img/cw-build.jpg" alt="Differential Cockcroft-Walton multiplier in two insulated tubes" loading="lazy"></a><figcaption>Final build: each ladder sits in its own insulated tube, labeled for stored-charge hazards.</figcaption></figure></div>
+<div class="wrap case-body">
+  <aside class="toc" aria-label="On this page"><ol><li><a href="#goal">Goal</a></li><li><a href="#design">Design</a></li><li><a href="#observations">Observations</a></li><li><a href="#what-i-learned">What I learned</a></li></ol></aside>
+  <article>
+<section id="goal"><h2><span class="num">01</span>Goal</h2><div class="prose"><p>Textbook Cockcroft–Walton analysis predicts an output of 2·n·V<sub>peak</sub>. I built a high-stage multiplier to see how far real behavior departs from that: how corona, leakage, parasitic capacitance, source impedance, and electrode geometry limit what the circuit actually delivers.</p></div></section>
+<section id="design"><h2><span class="num">02</span>Design</h2><figure class="figure"><a href="../assets/img/cw-schematic.jpg"><img src="../assets/img/cw-schematic.jpg" alt="Differential Cockcroft-Walton schematic" loading="lazy"></a><figcaption>Differential topology: one AC source drives mirrored positive and negative ladders.</figcaption></figure><div class="decisions"><div class="decision"><h3>From one 36-stage ladder to two 18-stage ladders</h3><p>Splitting the ladder into mirrored positive and negative halves referenced to a common center halves the voltage each half must hold off from that reference, shortens each chain, and makes the field more symmetric for insulation.</p></div><div class="decision"><h3>Fewer stages per chain</h3><p>Loaded voltage drop in a CW multiplier grows roughly with n³, so two 18-stage chains sag far less than one 36-stage chain at the same load.</p></div><div class="decision"><h3>Insulation and handling</h3><p>Each ladder is housed in its own insulated tube with hazard labeling, and the documentation emphasizes that stored charge remains after power is removed.</p></div></div></section>
+<section id="observations"><h2><span class="num">03</span>Observations</h2><div class="prose"><ul><li>Discharges improved noticeably after the differential redesign and after upgrading the input supply from 9 V / 1 A to 19 V / 3 A.</li><li>Some electrode geometries produced stable corona or plasma regions without transitioning to a full arc.</li><li>Ionic wind was observable.</li><li>Behavior was very sensitive to electrode spacing and orientation and to nearby conductors.</li></ul></div>
+<figure class="figure"><a href="../assets/img/cw-discharge.jpg"><img src="../assets/img/cw-discharge.jpg" alt="Discharge between the output electrodes" loading="lazy"></a><figcaption>Discharge between the output electrodes.</figcaption></figure>
+<p class="note">Output voltage was not measured. Discharge length depends on electrode geometry, polarity, humidity, and streamer behavior, so it isn't used here as a voltage measurement. A calibrated resistive divider measurement is the planned next step.</p></section>
+<section id="what-i-learned"><h2><span class="num">04</span>What I learned</h2><div class="prose"><p>In practice, a high-voltage multiplier is governed less by the ideal multiplication formula than by everything around it: component stress, insulation, parasitics, source impedance, field geometry, and corona. The project also reinforced disciplined handling of stored charge.</p></div></section>
+  </article>
+</div>
+<div class="wrap"><nav class="next-prev" aria-label="More projects"><a href="mser.html"><span>Previous</span>M.S.E.R. v2.0</a><a href="hydroponics.html" style="text-align:right"><span>Next</span>Autonomous Hydroponic System</a></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Victor Stafussi Granado</span>
+    <span><a href="mailto:victorstafussi@gmail.com">Email</a> &middot; <a href="https://www.linkedin.com/in/victor-stafussi-granado-ba3111167">LinkedIn</a> &middot; <a href="https://github.com/VictorGranado">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

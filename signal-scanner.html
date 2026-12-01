@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Scanner · Victor Stafussi Granado</title>
+<meta name="description" content="A portable diagnostic instrument that combines protocol-level wireless scanning with broadband RF power detection and conventional voltage, current, continuity, and frequency measurement, on a dual-display interface.">
+<meta property="og:title" content="Signal Scanner · Victor Stafussi Granado">
+<meta property="og:description" content="A portable diagnostic instrument that combines protocol-level wireless scanning with broadband RF power detection and conventional voltage, current, continuity, and frequency measurement, on a dual-display interface.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">VG</span><span class="name-long">Victor Stafussi Granado</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+      <a href="../Victor_Granado_Resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap case-head">
+  <div class="breadcrumb"><a href="../index.html#projects">Projects</a> / Signal Scanner</div>
+  <p class="eyebrow"><span class="status done">Complete · Oct 2025</span></p>
+  <h1>Signal Scanner</h1>
+  <p class="lede">A portable diagnostic instrument that combines protocol-level wireless scanning with broadband RF power detection and conventional voltage, current, continuity, and frequency measurement, on a dual-display interface.</p>
+  <dl class="spec"><div><dt>Platform</dt><dd>ESP32-WROOM-DA</dd></div><div><dt>Modes</dt><dd>8</dd></div><div><dt>Role</dt><dd>Independent · sole designer</dd></div><div><dt>Status</dt><dd>Complete · Oct 2025</dd></div><div><dt>RF detector</dt><dd>AD8317 log detector</dd></div><div><dt>Current</dt><dd>ACS712-30A Hall sensor</dd></div><div><dt>Voltage range</dt><dd>Up to 25 V</dd></div><div><dt>Displays</dt><dd>20×4 LCD + 0.96 in OLED</dd></div></dl>
+  <div class="case-links"><a class="btn" href="https://github.com/VictorGranado/Signal-Scanner">Repository &#8599;</a></div>
+</div>
+<div class="wrap"><figure class="figure hero-fig"><a href="../assets/img/signal-scanner-front.jpg"><img src="../assets/img/signal-scanner-front.jpg" alt="Signal Scanner handheld instrument with LCD and OLED displays" loading="lazy"></a><figcaption>Signal Scanner in its 3D-printed enclosure.</figcaption></figure></div>
+<div class="wrap case-body">
+  <aside class="toc" aria-label="On this page"><ol><li><a href="#problem">Problem</a></li><li><a href="#measurement-modes">Measurement modes</a></li><li><a href="#key-design-decisions">Key design decisions</a></li><li><a href="#hardware">Hardware</a></li><li><a href="#verification">Verification</a></li><li><a href="#what-i-learned">What I learned</a></li></ol></aside>
+  <article>
+<section id="problem"><h2><span class="num">01</span>Problem</h2><div class="prose"><p>Debugging a wireless or embedded setup in the field usually means carrying several tools: a phone app for Wi-Fi, another for BLE, a multimeter, and something to tell whether a transmitter is actually radiating. I wanted one handheld instrument that makes wireless, RF, and basic electrical conditions observable at the same time.</p></div></section>
+<section id="measurement-modes"><h2><span class="num">02</span>Measurement modes</h2><div class="table-scroll"><table class="data"><thead><tr><th>Mode</th><th>How it works</th></tr></thead><tbody><tr><td>Wi-Fi scan</td><td>SSID, RSSI, channel, and encryption on the LCD; RSSI bar graph on the OLED</td></tr><tr><td>BLE scan</td><td>Nearby advertisers with signal strength</td></tr><tr><td>Voltage</td><td>Resistive divider into the ESP32 ADC, up to 25 V</td></tr><tr><td>Current</td><td>ACS712-30A Hall sensor (66 mV/A) with a tare (zero) function</td></tr><tr><td>Continuity / resistance</td><td>10 kΩ reference divider: R<sub>x</sub> = 10 kΩ × (3.3 V − V<sub>node</sub>) / V<sub>node</sub>; continuity when R<sub>x</sub> ≤ 600 Ω</td></tr><tr><td>RF power</td><td>AD8317 logarithmic detector (1 MHz–10 GHz) with two-point calibration and a scrolling plot</td></tr><tr><td>EMF</td><td>Passive rectified-antenna detector with amplification</td></tr><tr><td>Frequency</td><td>Frequency-counter input</td></tr></tbody></table></div></section>
+<section id="key-design-decisions"><h2><span class="num">03</span>Key design decisions</h2><div class="decisions"><div class="decision"><h3>Two displays, two jobs</h3><p>The 20×4 LCD shows text readouts and wiring guidance, while the OLED shows plots, bars, and status animations, so numbers and trends are visible together.</p></div><div class="decision"><h3>Calibration in the field, not in the code</h3><p>RF mode captures a baseline (−90 dBm) and a reference (−30 dBm) with long button presses and derives the detector slope from them. Current mode has a tare to remove the sensor's zero offset.</p></div><div class="decision"><h3>Protocol-aware and protocol-agnostic RF together</h3><p>Wi-Fi and BLE scanning identify specific devices, while the AD8317 detects any RF energy, including transmitters the ESP32 radio can't decode.</p></div></div></section>
+<section id="hardware"><h2><span class="num">04</span>Hardware</h2><div class="figs"><figure class="figure"><a href="../assets/img/signal-scanner-wiring.jpg"><img src="../assets/img/signal-scanner-wiring.jpg" alt="Hand-drawn Signal Scanner wiring diagram" loading="lazy"></a><figcaption>Wiring diagram: ESP32, displays, sensors, and the measurement front ends.</figcaption></figure><figure class="figure"><a href="../assets/img/signal-scanner-hand.jpg"><img src="../assets/img/signal-scanner-hand.jpg" alt="Signal Scanner held in hand" loading="lazy"></a><figcaption>Final build.</figcaption></figure></div></section>
+<section id="verification"><h2><span class="num">05</span>Verification</h2><div class="table-scroll"><table class="data"><thead><tr><th>Mode</th><th>Functional check</th></tr></thead><tbody><tr><td>Wi-Fi scan</td><td>Detects SSIDs with correct RSSI and channels</td></tr><tr><td>BLE scan</td><td>Lists BLE devices with signal strength</td></tr><tr><td>Voltage</td><td>Readings agree with expected values after calibration</td></tr><tr><td>Current</td><td>Tare and dynamic response verified</td></tr><tr><td>Continuity</td><td>Detects shorts below 600 Ω; display animation works</td></tr><tr><td>RF power</td><td>Detects transmitters; relative dBm after calibration</td></tr><tr><td>EMF</td><td>Responds to nearby EMF sources</td></tr><tr><td>Frequency</td><td>Stable frequency readings</td></tr></tbody></table></div><h3 style="margin:22px 0 10px">Voltage calibration</h3><div class="prose"><p>Before calibration, the voltage mode read consistently low against a Fluke multimeter:</p></div><div class="table-scroll"><table class="data"><thead><tr><th>Source</th><th>Fluke reference</th><th>Scanner (uncalibrated)</th><th>Error</th></tr></thead><tbody><tr><td>1.5 V cell</td><td class="num">1.40 V</td><td class="num">0.90 V</td><td class="num">−0.50 V</td></tr><tr><td>9 V battery</td><td class="num">8.75 V</td><td class="num">8.02 V</td><td class="num">−0.73 V</td></tr></tbody></table></div><div class="prose"><p>The error has both an offset and a gain component, so I fit a two-point linear correction in firmware, V<sub>corrected</sub> = m·V<sub>raw</sub> + b, with m = (8.75 − 1.40)/(8.02 − 0.90) = 1.0323 and b = 1.40 − 0.90·m = 0.471 V. By construction, the fit maps both calibration points to their reference values.</p></div>
+<!-- Outstanding: independent post-calibration test points across 0–25 V; reference tests for current, RF and frequency. --></section>
+<section id="what-i-learned"><h2><span class="num">06</span>What I learned</h2><div class="prose"><p>Instrument design across very different domains in one product: scaling and calibrating analog front ends into a microcontroller ADC, interpreting log-detector output, and designing an interface that guides the user through measurement and calibration steps.</p></div></section>
+  </article>
+</div>
+<div class="wrap"><nav class="next-prev" aria-label="More projects"><a href="geotracker.html"><span>Previous</span>GeoTracker + GeoTracker Studio</a><a href="stereo-amplifier.html" style="text-align:right"><span>Next</span>Modular Stereo Audio Amplifier</a></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Victor Stafussi Granado</span>
+    <span><a href="mailto:victorstafussi@gmail.com">Email</a> &middot; <a href="https://www.linkedin.com/in/victor-stafussi-granado-ba3111167">LinkedIn</a> &middot; <a href="https://github.com/VictorGranado">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoTracker + GeoTracker Studio · Victor Stafussi Granado</title>
+<meta name="description" content="A two-part system: a handheld instrument that logs location-tagged sensor data in the field, and a desktop application that turns those logs into routes, statistics, and exportable map files.">
+<meta property="og:title" content="GeoTracker + GeoTracker Studio · Victor Stafussi Granado">
+<meta property="og:description" content="A two-part system: a handheld instrument that logs location-tagged sensor data in the field, and a desktop application that turns those logs into routes, statistics, and exportable map files.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">VG</span><span class="name-long">Victor Stafussi Granado</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+      <a href="../Victor_Granado_Resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap case-head">
+  <div class="breadcrumb"><a href="../index.html#projects">Projects</a> / GeoTracker + GeoTracker Studio</div>
+  <p class="eyebrow"><span class="status done">Complete · Sep 2026</span></p>
+  <h1>GeoTracker + GeoTracker Studio</h1>
+  <p class="lede">A two-part system: a handheld instrument that logs location-tagged sensor data in the field, and a desktop application that turns those logs into routes, statistics, and exportable map files.</p>
+  <dl class="spec"><div><dt>Platform</dt><dd>ESP32-WROOM-DA</dd></div><div><dt>Desktop</dt><dd>Python 3.11 · PySide6</dd></div><div><dt>Role</dt><dd>Independent · sole designer</dd></div><div><dt>Status</dt><dd>Complete · Sep 2026</dd></div><div><dt>Buses</dt><dd>UART · SPI · 2× I²C</dd></div><div><dt>Logging</dt><dd>MicroSD · CSV</dd></div><div><dt>Tests</dt><dd>33 automated (pytest)</dd></div><div><dt>Release</dt><dd>v1.0.0 Windows installer</dd></div></dl>
+  <div class="case-links"><a class="btn" href="https://github.com/VictorGranado/GeoTracker-v1.0">Firmware repo &#8599;</a><a class="btn" href="https://github.com/VictorGranado/GeoTracker-Studio-V1.0">Studio repo &#8599;</a></div>
+</div>
+<div class="wrap"><figure class="figure hero-fig"><a href="../assets/img/geotracker-fix.jpg"><img src="../assets/img/geotracker-fix.jpg" alt="GeoTracker handheld instrument showing a 3D GPS fix" loading="lazy"></a><figcaption>GeoTracker in use: 3D fix on 12 satellites (HDOP 1.1) with a navigation target active. Coordinates blurred.</figcaption></figure></div>
+<div class="wrap case-body">
+  <aside class="toc" aria-label="On this page"><ol><li><a href="#problem">Problem</a></li><li><a href="#system-architecture">System architecture</a></li><li><a href="#key-design-decisions">Key design decisions</a></li><li><a href="#firmware">Firmware</a></li><li><a href="#geotracker-studio">GeoTracker Studio</a></li><li><a href="#verification">Verification</a></li><li><a href="#what-i-learned">What I learned</a></li></ol></aside>
+  <article>
+<section id="problem"><h2><span class="num">01</span>Problem</h2><div class="prose"><p>Sensor readings are much more useful when you know where, when, and how the instrument was moving when they were taken. I wanted a portable instrument that acquires, displays, and logs location-tagged environmental and motion data, and navigates back to saved points.</p>
+<p>I also chose to keep the handheld device focused on reliable acquisition and move the heavier analysis to a desktop companion application, rather than trying to do everything on the microcontroller.</p></div></section>
+<section id="system-architecture"><h2><span class="num">02</span>System architecture</h2><div class="table-scroll"><table class="data"><thead><tr><th>Subsystem</th><th>Hardware</th><th>Interface</th></tr></thead><tbody><tr><td>Positioning</td><td>u-blox NEO-M8N GPS</td><td>UART2 · 9600 baud</td></tr><tr><td>Main display</td><td>2.4 in TFT (interactive pages)</td><td>SPI (shared)</td></tr><tr><td>Storage</td><td>MicroSD</td><td>SPI (shared, separate CS)</td></tr><tr><td>Status displays</td><td>2× 0.96 in OLED (compass · GPS health)</td><td>Two independent I²C buses</td></tr><tr><td>Environment</td><td>BME280 (T / RH / pressure)</td><td>I²C</td></tr><tr><td>Heading / motion</td><td>BMM150 magnetometer · MPU-6050 IMU</td><td>I²C</td></tr><tr><td>Input</td><td>I²C keypad (coordinate entry)</td><td>I²C</td></tr></tbody></table></div><div class="figs"><figure class="figure"><a href="../assets/img/geotracker-device.jpg"><img src="../assets/img/geotracker-device.jpg" alt="GeoTracker front panel at boot" loading="lazy"></a><figcaption>Front panel at boot: TFT home page, compass OLED, GPS-health OLED (no fix yet, SD OK), bubble level, and I²C keypad.</figcaption></figure><figure class="figure"><a href="../assets/img/geotracker-studio-3d.jpg"><img src="../assets/img/geotracker-studio-3d.jpg" alt="GeoTracker Studio 3D route view" loading="lazy"></a><figcaption>GeoTracker Studio: 3D route view of a logged session.</figcaption></figure></div><figure class="figure"><a href="../assets/img/geotracker-wiring.jpg"><img src="../assets/img/geotracker-wiring.jpg" alt="Hand-drawn GeoTracker wiring diagram" loading="lazy"></a><figcaption>Wiring diagram for the integrated build, drawn when the project was still called GeoScope.</figcaption></figure></section>
+<section id="key-design-decisions"><h2><span class="num">03</span>Key design decisions</h2><div class="decisions"><div class="decision"><h3>Three displays with fixed roles</h3><p>The TFT handles interaction and detail pages, while one OLED always shows compass and navigation and the other always shows GPS health. The most important information never requires a menu.</p></div><div class="decision"><h3>Second I²C bus instead of a multiplexer</h3><p>Both OLEDs share the fixed address 0x3C. Running them on the ESP32's two hardware I²C controllers removed the need for an address multiplexer.</p></div><div class="decision"><h3>Shared SPI bus</h3><p>The TFT and MicroSD card share SPI with separate chip-select lines, which required careful CS handling to keep display refreshes and file writes from interfering.</p></div><div class="decision"><h3>Acquisition on the device, analysis on the desktop</h3><p>The firmware writes structured CSV session files (samples, waypoints, events, session info) that GeoTracker Studio imports directly.</p></div></div></section>
+<section id="firmware"><h2><span class="num">04</span>Firmware</h2><div class="prose"><ul><li>Haversine distance and bearing to target waypoints, with compass-based navigation guidance</li><li>Pressure-altitude estimation alongside GPS altitude</li><li>Waypoint capture, path tracking, and keypad coordinate entry</li><li>Multi-file CSV logging: samples, waypoints, events, and status</li><li>Developed subsystem by subsystem: separate test sketches for the TFT, dual OLEDs, BME280, MPU-6050, BMM150, GPS, MicroSD, and keypad before full integration</li></ul></div></section>
+<section id="geotracker-studio"><h2><span class="num">05</span>GeoTracker Studio</h2><div class="prose"><p>A Python/PySide6 desktop application that imports GeoTracker sessions, validates them, and provides synchronized 2D map, 3D route, and time-series views, trip statistics, and KML/GPX export for use in Google Earth and other GIS tools.</p>
+<ul><li>Package structure separating parsing, data models, statistics, exporters, and GUI</li><li>33 automated tests covering the parser, exporters, visualization data, and release checks</li><li>Packaged as a Windows application with PyInstaller and an Inno Setup installer</li><li>Fixed a bug found with real data: after importing a field recording, the 3D view kept showing the demo route; it now refreshes to the imported session</li></ul></div>
+<div class="figs"><figure class="figure"><a href="../assets/img/geotracker-studio-2d.jpg"><img src="../assets/img/geotracker-studio-2d.jpg" alt="GeoTracker Studio 2D map view" loading="lazy"></a><figcaption>2D map with the route colored by a selected variable.</figcaption></figure><figure class="figure"><a href="../assets/img/geotracker-studio-graphs.jpg"><img src="../assets/img/geotracker-studio-graphs.jpg" alt="GeoTracker Studio data graphs" loading="lazy"></a><figcaption>Time-series graphs of logged sensor data.</figcaption></figure></div></section>
+<section id="verification"><h2><span class="num">06</span>Verification</h2><div class="prose"><p>Each peripheral was tested on its own before integration, then the full system was tested together on the ESP32. On the integrated build I verified the SD output and the waypoint, event, and status CSV files. On the desktop side, the automated test suite passes and the trip statistics were checked against sample sessions.</p></div>
+<h3 style="margin:22px 0 10px">Field testing</h3><div class="prose"><p>In September 2026 I recorded four real field sessions, all with 3D GPS fixes, and imported them into GeoTracker Studio. The largest session contains 87 GPS points (11 satellites) spanning a 10.4 × 12.2 km area with 22.9 m of altitude change.</p>
+<p>On the magnetometer, two heading calculations (my own atan2 heading and the DFRobot library's compass heading) disagreed for the same field reading, which traced back to an axis-convention mismatch. Comparing against a phone compass showed a 22.6° offset, which became the starting point for heading calibration.</p></div>
+<!-- Outstanding: stationary GPS scatter (CEP), post-calibration heading error, logging-interval jitter, battery endurance; recover original Sep 12 CSVs. --></section>
+<section id="what-i-learned"><h2><span class="num">07</span>What I learned</h2><div class="prose"><p>How to integrate a large embedded system around several serial buses and displays, how to apply practical navigation math, and how much easier both the firmware and the analysis become when acquisition and processing are separated into two products with a defined file format between them.</p></div></section>
+  </article>
+</div>
+<div class="wrap"><nav class="next-prev" aria-label="More projects"><span></span><a href="signal-scanner.html" style="text-align:right"><span>Next</span>Signal Scanner</a></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Victor Stafussi Granado</span>
+    <span><a href="mailto:victorstafussi@gmail.com">Email</a> &middot; <a href="https://www.linkedin.com/in/victor-stafussi-granado-ba3111167">LinkedIn</a> &middot; <a href="https://github.com/VictorGranado">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetViewer · Victor Stafussi Granado</title>
+<meta name="description" content="A compact wireless utility console: passive Wi-Fi and BLE analysis, connectivity tests, an ESP32-hosted web dashboard, and a BLE UART, all driven from a three-button OLED menu.">
+<meta property="og:title" content="NetViewer · Victor Stafussi Granado">
+<meta property="og:description" content="A compact wireless utility console: passive Wi-Fi and BLE analysis, connectivity tests, an ESP32-hosted web dashboard, and a BLE UART, all driven from a three-button OLED menu.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="mark">VG</span><span class="name-long">Victor Stafussi Granado</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact">Contact</a>
+      <a href="../Victor_Granado_Resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap case-head">
+  <div class="breadcrumb"><a href="../index.html#projects">Projects</a> / NetViewer</div>
+  <p class="eyebrow"><span class="status done">Complete · Jun 2026</span></p>
+  <h1>NetViewer</h1>
+  <p class="lede">A compact wireless utility console: passive Wi-Fi and BLE analysis, connectivity tests, an ESP32-hosted web dashboard, and a BLE UART, all driven from a three-button OLED menu.</p>
+  <dl class="spec"><div><dt>Platform</dt><dd>ESP32-WROOM-DA</dd></div><div><dt>Display</dt><dd>2.4 in SSD1309 OLED (I²C)</dd></div><div><dt>Input</dt><dd>3 buttons</dd></div><div><dt>Status</dt><dd>Complete · Jun 2026</dd></div><div><dt>Wi-Fi</dt><dd>Scan · AP · STA tools</dd></div><div><dt>BLE</dt><dd>Scan · track · advertise · UART</dd></div><div><dt>Web</dt><dd>Dashboard · captive page</dd></div><div><dt>Storage</dt><dd>ESP32 Preferences (NVS)</dd></div></dl>
+  <div class="case-links"><a class="btn" href="https://github.com/VictorGranado/NetViewer-v1.0">Repository &#8599;</a></div>
+</div>
+
+<div class="wrap case-body">
+  <aside class="toc" aria-label="On this page"><ol><li><a href="#problem">Problem</a></li><li><a href="#features">Features</a></li><li><a href="#key-design-decisions">Key design decisions</a></li><li><a href="#hardware">Hardware</a></li><li><a href="#what-i-learned">What I learned</a></li></ol></aside>
+  <article>
+<section id="problem"><h2><span class="num">01</span>Problem</h2><div class="prose"><p>I wanted to go beyond basic connectivity on the ESP32 and build a pocket tool that makes the local wireless environment observable: which networks and BLE devices are around, how congested the channels are, and whether a connection actually reaches the internet.</p></div></section>
+<section id="features"><h2><span class="num">02</span>Features</h2><div class="table-scroll"><table class="data"><thead><tr><th>Menu</th><th>Tools</th></tr></thead><tbody><tr><td>Wi-Fi tools</td><td>Scanner, channel analyzer, visualizer, signal monitor, open-network filter, AP mode, network info, ping, internet check, HTTP test, RSSI heat walk</td></tr><tr><td>BLE tools</td><td>Scanner, proximity monitor, beacon detector, signal tracker, service viewer, advertiser, BLE UART (Nordic UART-style service)</td></tr><tr><td>Web server</td><td>ESP32-hosted dashboard, control panel, captive-style info page with local DNS redirect, live monitor</td></tr><tr><td>Device utility</td><td>Device status and OLED settings</td></tr></tbody></table></div></section>
+<section id="key-design-decisions"><h2><span class="num">03</span>Key design decisions</h2><div class="decisions"><div class="decision"><h3>Firmware organized by subsystem</h3><p>Wi-Fi, BLE, web server, and device utilities were each developed and tested as separate sketches, then combined into the final firmware with a consistent menu structure and a Back option in every submenu.</p></div><div class="decision"><h3>Credentials without reflashing</h3><p>A setup portal stores Wi-Fi credentials in the ESP32's non-volatile Preferences storage, so the device can join a new network in the field.</p></div><div class="decision"><h3>Moving a button off GPIO25</h3><p>The UP button was originally on GPIO25 but read unreliably while Wi-Fi was active. Moving it to GPIO32 fixed the problem.</p></div></div></section>
+<section id="hardware"><h2><span class="num">04</span>Hardware</h2><div class="figs three"><figure class="figure"><a href="../assets/img/netviewer-splash.jpg"><img src="../assets/img/netviewer-splash.jpg" alt="NetViewer splash screen in hand" loading="lazy"></a><figcaption>Portrait 2.4 in OLED in the printed enclosure.</figcaption></figure><figure class="figure"><a href="../assets/img/netviewer-menu.jpg"><img src="../assets/img/netviewer-menu.jpg" alt="NetViewer main menu" loading="lazy"></a><figcaption>Main menu: Wi-Fi Tools, BLE Tools, Web Server, Device Util.</figcaption></figure><figure class="figure"><a href="../assets/img/netviewer-web.jpg"><img src="../assets/img/netviewer-web.jpg" alt="NetViewer web interface Wi-Fi setup page" loading="lazy"></a><figcaption>ESP32-hosted setup page that saves credentials to flash. Network name and IP blurred.</figcaption></figure></div><figure class="figure"><a href="../assets/img/netviewer-wiring.jpg"><img src="../assets/img/netviewer-wiring.jpg" alt="Hand-drawn NetViewer wiring diagram" loading="lazy"></a><figcaption>Original wiring diagram. The UP button shown on GPIO25 was later moved to GPIO32.</figcaption></figure></section>
+<section id="what-i-learned"><h2><span class="num">05</span>What I learned</h2><div class="prose"><p>Embedded networking beyond simply connecting: handling AP and STA states, persistent configuration, passive analysis of Wi-Fi and BLE advertisements, and serving local web pages, plus the practical lesson that radio activity can affect how GPIO pins behave.</p></div></section>
+  </article>
+</div>
+<div class="wrap"><nav class="next-prev" aria-label="More projects"><a href="flight-controller.html"><span>Previous</span>Flight Controller V (Senior Project)</a><a href="mser.html" style="text-align:right"><span>Next</span>M.S.E.R. v2.0</a></nav></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Victor Stafussi Granado</span>
+    <span><a href="mailto:victorstafussi@gmail.com">Email</a> &middot; <a href="https://www.linkedin.com/in/victor-stafussi-granado-ba3111167">LinkedIn</a> &middot; <a href="https://github.com/VictorGranado">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
