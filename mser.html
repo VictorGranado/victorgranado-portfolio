@@ -8,39 +8,39 @@
 <meta property="og:title" content="M.S.E.R. v2.0 · Victor Stafussi Granado">
 <meta property="og:description" content="The second generation of my multi-sensor environmental reader, redesigned around an ESP32 with more sensors, battery power with USB-C charging, BLE streaming to a phone, and data logging.">
 <meta property="og:type" content="website">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html"><span class="mark">VG</span><span class="name-long">Victor Stafussi Granado</span></a>
+    <a class="brand" href="index.html"><span class="mark">VG</span><span class="name-long">Victor Stafussi Granado</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="../index.html#projects" aria-current="page">Projects</a>
-      <a href="../index.html#experience">Experience</a>
-      <a href="../index.html#contact">Contact</a>
-      <a href="../Victor_Granado_Resume.pdf">Résumé</a>
+      <a href="index.html#projects" aria-current="page">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="Victor_Granado_Resume.pdf">Résumé</a>
     </nav>
   </div>
 </header>
 <main id="main">
 <div class="wrap case-head">
-  <div class="breadcrumb"><a href="../index.html#projects">Projects</a> / M.S.E.R. v2.0</div>
+  <div class="breadcrumb"><a href="index.html#projects">Projects</a> / M.S.E.R. v2.0</div>
   <p class="eyebrow"><span class="status done">Complete · Jun 2025</span></p>
   <h1>M.S.E.R. v2.0</h1>
   <p class="lede">The second generation of my multi-sensor environmental reader, redesigned around an ESP32 with more sensors, battery power with USB-C charging, BLE streaming to a phone, and data logging.</p>
   <dl class="spec"><div><dt>Platform</dt><dd>ESP32-WROOM-DA</dd></div><div><dt>Sensors</dt><dd>7 modules</dd></div><div><dt>Display</dt><dd>20×4 I²C LCD</dd></div><div><dt>Status</dt><dd>Complete · Jun 2025</dd></div><div><dt>Wireless</dt><dd>BLE notifications</dd></div><div><dt>Power</dt><dd>Li-ion · USB-C charging</dd></div><div><dt>Input</dt><dd>Interrupt-driven button</dd></div><div><dt>Previous gen.</dt><dd>v1.0 on STM32 (coursework)</dd></div></dl>
   <div class="case-links"><a class="btn" href="https://github.com/VictorGranado/M.S.E.R-v2.0">Repository &#8599;</a></div>
 </div>
-<div class="wrap"><figure class="figure hero-fig"><a href="../assets/img/mser-front.jpg"><img src="../assets/img/mser-front.jpg" alt="M.S.E.R. v2.0 handheld environmental reader" loading="lazy"></a><figcaption>M.S.E.R. v2.0 in its 3D-printed enclosure.</figcaption></figure></div>
+<div class="wrap"><figure class="figure hero-fig"><a href="mser-front.jpg"><img src="mser-front.jpg" alt="M.S.E.R. v2.0 handheld environmental reader" loading="lazy"></a><figcaption>M.S.E.R. v2.0 in its 3D-printed enclosure.</figcaption></figure></div>
 <div class="wrap case-body">
   <aside class="toc" aria-label="On this page"><ol><li><a href="#problem">Problem</a></li><li><a href="#sensors">Sensors</a></li><li><a href="#key-design-decisions">Key design decisions</a></li><li><a href="#build">Build</a></li><li><a href="#verification">Verification</a></li><li><a href="#what-i-learned">What I learned</a></li></ol></aside>
   <article>
 <section id="problem"><h2><span class="num">01</span>Problem</h2><div class="prose"><p>Version 1.0 was a coursework STM32 build. For v2.0 I wanted a portable instrument I could actually carry: more sensing, its own battery, logging for later analysis, and live wireless readout.</p></div></section>
 <section id="sensors"><h2><span class="num">02</span>Sensors</h2><div class="table-scroll"><table class="data"><thead><tr><th>Quantity</th><th>Sensor</th></tr></thead><tbody><tr><td>Temperature, humidity, pressure</td><td>BME280</td></tr><tr><td>Light intensity</td><td>BH1750</td></tr><tr><td>Air quality</td><td>MQ-135</td></tr><tr><td>Magnetic field / heading</td><td>BMM150</td></tr><tr><td>Non-contact temperature</td><td>MLX90614 (IR)</td></tr><tr><td>Sound level</td><td>Microphone</td></tr><tr><td>Ionizing radiation</td><td>Geiger-counter module</td></tr></tbody></table></div></section>
 <section id="key-design-decisions"><h2><span class="num">03</span>Key design decisions</h2><div class="decisions"><div class="decision"><h3>Migrating to the ESP32</h3><p>Moving from the STM32 Nucleo to the ESP32 added BLE and enough headroom for more sensors, logging, and a battery-powered enclosure.</p></div><div class="decision"><h3>One-button, interrupt-driven navigation</h3><p>A single interrupt-driven button cycles through sensor views, keeping the enclosure simple and the UI responsive while sensors are being polled.</p></div><div class="decision"><h3>Phone as a second display</h3><p>Readings stream over BLE notifications, so a phone can monitor the instrument without any custom app (verified with nRF Connect).</p></div></div></section>
-<section id="build"><h2><span class="num">04</span>Build</h2><div class="figs three"><figure class="figure"><a href="../assets/img/mser-internals.jpg"><img src="../assets/img/mser-internals.jpg" alt="M.S.E.R. v2.0 internal wiring" loading="lazy"></a><figcaption>Internal layout during assembly.</figcaption></figure><figure class="figure"><a href="../assets/img/mser-ble.jpg"><img src="../assets/img/mser-ble.jpg" alt="BLE readout in nRF Connect" loading="lazy"></a><figcaption>Live BLE readout on a phone.</figcaption></figure><figure class="figure"><a href="../assets/img/mser-wiring.jpg"><img src="../assets/img/mser-wiring.jpg" alt="Hand-drawn M.S.E.R. v2.0 wiring diagram" loading="lazy"></a><figcaption>Wiring diagram.</figcaption></figure></div></section>
+<section id="build"><h2><span class="num">04</span>Build</h2><div class="figs three"><figure class="figure"><a href="mser-internals.jpg"><img src="mser-internals.jpg" alt="M.S.E.R. v2.0 internal wiring" loading="lazy"></a><figcaption>Internal layout during assembly.</figcaption></figure><figure class="figure"><a href="mser-ble.jpg"><img src="mser-ble.jpg" alt="BLE readout in nRF Connect" loading="lazy"></a><figcaption>Live BLE readout on a phone.</figcaption></figure><figure class="figure"><a href="mser-wiring.jpg"><img src="mser-wiring.jpg" alt="Hand-drawn M.S.E.R. v2.0 wiring diagram" loading="lazy"></a><figcaption>Wiring diagram.</figcaption></figure></div></section>
 <section id="verification"><h2><span class="num">05</span>Verification</h2><div class="prose"><p>I brought the sensors up one at a time during June 2025. Two failed on the first attempt and were fixed before integration:</p></div><div class="table-scroll"><table class="data"><thead><tr><th>Date (2025)</th><th>Subsystem</th><th>Result</th></tr></thead><tbody><tr><td>Jun 2</td><td>BME280, BH1750, MQ-135, microphone</td><td>Working</td></tr><tr><td>Jun 2</td><td>First magnetometer and IR temperature sensor</td><td>Failed initial tests</td></tr><tr><td>Jun 7</td><td>BMM150 (replacement magnetometer)</td><td>Heading, cardinal direction, and field strength working</td></tr><tr><td>Jun 13</td><td>MLX90614 (replacement IR sensor)</td><td>Object temperature working</td></tr><tr><td>Jun 30</td><td>BLE link</td><td>Connected, subscribed, and received live sensor reports in nRF Connect</td></tr></tbody></table></div><div class="prose"><p>The integrated build was then checked end to end: LCD UI, sensor switching, BLE streaming, logging, and the battery, charging, and switch circuit. These are functional tests; the readings haven't yet been compared against reference instruments.</p></div>
 <!-- Outstanding: reference thermometer/hygrometer/barometer/lux comparisons. --></section>
 <section id="what-i-learned"><h2><span class="num">06</span>What I learned</h2><div class="prose"><p>Taking a working lab prototype to a portable second generation: power and charging, enclosure integration, wireless telemetry, and keeping a growing number of sensors manageable in firmware.</p></div></section>

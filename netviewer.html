@@ -8,25 +8,25 @@
 <meta property="og:title" content="NetViewer · Victor Stafussi Granado">
 <meta property="og:description" content="A compact wireless utility console: passive Wi-Fi and BLE analysis, connectivity tests, an ESP32-hosted web dashboard, and a BLE UART, all driven from a three-button OLED menu.">
 <meta property="og:type" content="website">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html"><span class="mark">VG</span><span class="name-long">Victor Stafussi Granado</span></a>
+    <a class="brand" href="index.html"><span class="mark">VG</span><span class="name-long">Victor Stafussi Granado</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="../index.html#projects" aria-current="page">Projects</a>
-      <a href="../index.html#experience">Experience</a>
-      <a href="../index.html#contact">Contact</a>
-      <a href="../Victor_Granado_Resume.pdf">Résumé</a>
+      <a href="index.html#projects" aria-current="page">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="Victor_Granado_Resume.pdf">Résumé</a>
     </nav>
   </div>
 </header>
 <main id="main">
 <div class="wrap case-head">
-  <div class="breadcrumb"><a href="../index.html#projects">Projects</a> / NetViewer</div>
+  <div class="breadcrumb"><a href="index.html#projects">Projects</a> / NetViewer</div>
   <p class="eyebrow"><span class="status done">Complete · Jun 2026</span></p>
   <h1>NetViewer</h1>
   <p class="lede">A compact wireless utility console: passive Wi-Fi and BLE analysis, connectivity tests, an ESP32-hosted web dashboard, and a BLE UART, all driven from a three-button OLED menu.</p>
@@ -40,7 +40,7 @@
 <section id="problem"><h2><span class="num">01</span>Problem</h2><div class="prose"><p>I wanted to go beyond basic connectivity on the ESP32 and build a pocket tool that makes the local wireless environment observable: which networks and BLE devices are around, how congested the channels are, and whether a connection actually reaches the internet.</p></div></section>
 <section id="features"><h2><span class="num">02</span>Features</h2><div class="table-scroll"><table class="data"><thead><tr><th>Menu</th><th>Tools</th></tr></thead><tbody><tr><td>Wi-Fi tools</td><td>Scanner, channel analyzer, visualizer, signal monitor, open-network filter, AP mode, network info, ping, internet check, HTTP test, RSSI heat walk</td></tr><tr><td>BLE tools</td><td>Scanner, proximity monitor, beacon detector, signal tracker, service viewer, advertiser, BLE UART (Nordic UART-style service)</td></tr><tr><td>Web server</td><td>ESP32-hosted dashboard, control panel, captive-style info page with local DNS redirect, live monitor</td></tr><tr><td>Device utility</td><td>Device status and OLED settings</td></tr></tbody></table></div></section>
 <section id="key-design-decisions"><h2><span class="num">03</span>Key design decisions</h2><div class="decisions"><div class="decision"><h3>Firmware organized by subsystem</h3><p>Wi-Fi, BLE, web server, and device utilities were each developed and tested as separate sketches, then combined into the final firmware with a consistent menu structure and a Back option in every submenu.</p></div><div class="decision"><h3>Credentials without reflashing</h3><p>A setup portal stores Wi-Fi credentials in the ESP32's non-volatile Preferences storage, so the device can join a new network in the field.</p></div><div class="decision"><h3>Moving a button off GPIO25</h3><p>The UP button was originally on GPIO25 but read unreliably while Wi-Fi was active. Moving it to GPIO32 fixed the problem.</p></div></div></section>
-<section id="hardware"><h2><span class="num">04</span>Hardware</h2><div class="figs three"><figure class="figure"><a href="../assets/img/netviewer-splash.jpg"><img src="../assets/img/netviewer-splash.jpg" alt="NetViewer splash screen in hand" loading="lazy"></a><figcaption>Portrait 2.4 in OLED in the printed enclosure.</figcaption></figure><figure class="figure"><a href="../assets/img/netviewer-menu.jpg"><img src="../assets/img/netviewer-menu.jpg" alt="NetViewer main menu" loading="lazy"></a><figcaption>Main menu: Wi-Fi Tools, BLE Tools, Web Server, Device Util.</figcaption></figure><figure class="figure"><a href="../assets/img/netviewer-web.jpg"><img src="../assets/img/netviewer-web.jpg" alt="NetViewer web interface Wi-Fi setup page" loading="lazy"></a><figcaption>ESP32-hosted setup page that saves credentials to flash. Network name and IP blurred.</figcaption></figure></div><figure class="figure"><a href="../assets/img/netviewer-wiring.jpg"><img src="../assets/img/netviewer-wiring.jpg" alt="Hand-drawn NetViewer wiring diagram" loading="lazy"></a><figcaption>Original wiring diagram. The UP button shown on GPIO25 was later moved to GPIO32.</figcaption></figure></section>
+<section id="hardware"><h2><span class="num">04</span>Hardware</h2><div class="figs three"><figure class="figure"><a href="netviewer-splash.jpg"><img src="netviewer-splash.jpg" alt="NetViewer splash screen in hand" loading="lazy"></a><figcaption>Portrait 2.4 in OLED in the printed enclosure.</figcaption></figure><figure class="figure"><a href="netviewer-menu.jpg"><img src="netviewer-menu.jpg" alt="NetViewer main menu" loading="lazy"></a><figcaption>Main menu: Wi-Fi Tools, BLE Tools, Web Server, Device Util.</figcaption></figure><figure class="figure"><a href="netviewer-web.jpg"><img src="netviewer-web.jpg" alt="NetViewer web interface Wi-Fi setup page" loading="lazy"></a><figcaption>ESP32-hosted setup page that saves credentials to flash. Network name and IP blurred.</figcaption></figure></div><figure class="figure"><a href="netviewer-wiring.jpg"><img src="netviewer-wiring.jpg" alt="Hand-drawn NetViewer wiring diagram" loading="lazy"></a><figcaption>Original wiring diagram. The UP button shown on GPIO25 was later moved to GPIO32.</figcaption></figure></section>
 <section id="what-i-learned"><h2><span class="num">05</span>What I learned</h2><div class="prose"><p>Embedded networking beyond simply connecting: handling AP and STA states, persistent configuration, passive analysis of Wi-Fi and BLE advertisements, and serving local web pages, plus the practical lesson that radio activity can affect how GPIO pins behave.</p></div></section>
   </article>
 </div>

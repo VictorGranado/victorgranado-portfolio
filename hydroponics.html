@@ -8,39 +8,39 @@
 <meta property="og:title" content="Autonomous Hydroponic System · Victor Stafussi Granado">
 <meta property="og:description" content="A self-regulating growing chamber. It started as an Arduino controller (completed June 2023) and was migrated to an ESP32 in late 2024 to add a Wi-Fi dashboard, a JSON data endpoint, and Android monitoring, while keeping regulation local to the controller.">
 <meta property="og:type" content="website">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html"><span class="mark">VG</span><span class="name-long">Victor Stafussi Granado</span></a>
+    <a class="brand" href="index.html"><span class="mark">VG</span><span class="name-long">Victor Stafussi Granado</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="../index.html#projects" aria-current="page">Projects</a>
-      <a href="../index.html#experience">Experience</a>
-      <a href="../index.html#contact">Contact</a>
-      <a href="../Victor_Granado_Resume.pdf">Résumé</a>
+      <a href="index.html#projects" aria-current="page">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="Victor_Granado_Resume.pdf">Résumé</a>
     </nav>
   </div>
 </header>
 <main id="main">
 <div class="wrap case-head">
-  <div class="breadcrumb"><a href="../index.html#projects">Projects</a> / Autonomous Hydroponic System</div>
+  <div class="breadcrumb"><a href="index.html#projects">Projects</a> / Autonomous Hydroponic System</div>
   <p class="eyebrow"><span class="status done">Complete · 2023, IoT 2024</span></p>
   <h1>Autonomous Hydroponic System</h1>
   <p class="lede">A self-regulating growing chamber. It started as an Arduino controller (completed June 2023) and was migrated to an ESP32 in late 2024 to add a Wi-Fi dashboard, a JSON data endpoint, and Android monitoring, while keeping regulation local to the controller.</p>
   <dl class="spec"><div><dt>Controller</dt><dd>ESP32-WROOM-32</dd></div><div><dt>Earlier gen.</dt><dd>Arduino (2023)</dd></div><div><dt>Sensors</dt><dd>DHT11 · ultrasonic level</dd></div><div><dt>Status</dt><dd>Complete</dd></div><div><dt>Actuators</dt><dd>5 fans · 5 V atomizer</dd></div><div><dt>Local UI</dt><dd>16×2 I²C LCD</dd></div><div><dt>Network</dt><dd>HTTP: / and /data</dd></div><div><dt>Mobile</dt><dd>Android Studio app</dd></div></dl>
   <div class="case-links"><a class="btn" href="https://github.com/VictorGranado/CSE-310-Public/tree/main/IoT%20APP">Repository &#8599;</a><a class="btn" href="https://www.youtube.com/watch?v=4ApJ5mPsqtc">Demo video &#8599;</a></div>
 </div>
-<div class="wrap"><figure class="figure hero-fig"><a href="../assets/img/hydro-chamber.jpg"><img src="../assets/img/hydro-chamber.jpg" alt="Hydroponic growing chamber with lettuce and green onions under grow lights" loading="lazy"></a><figcaption>The chamber in operation: leafy crops in PVC growing channels under the grow light, with the ventilation fans behind.</figcaption></figure></div>
+<div class="wrap"><figure class="figure hero-fig"><a href="hydro-chamber.jpg"><img src="hydro-chamber.jpg" alt="Hydroponic growing chamber with lettuce and green onions under grow lights" loading="lazy"></a><figcaption>The chamber in operation: leafy crops in PVC growing channels under the grow light, with the ventilation fans behind.</figcaption></figure></div>
 <div class="wrap case-body">
   <aside class="toc" aria-label="On this page"><ol><li><a href="#problem">Problem</a></li><li><a href="#system">System</a></li><li><a href="#build">Build</a></li><li><a href="#control-logic">Control logic</a></li><li><a href="#telemetry">Telemetry</a></li><li><a href="#evolution">Evolution</a></li><li><a href="#what-i-learned">What I learned</a></li></ol></aside>
   <article>
 <section id="problem"><h2><span class="num">01</span>Problem</h2><div class="prose"><p>A small indoor hydroponic setup needs its climate and reservoir watched constantly. I wanted the controller to regulate temperature and humidity on its own, report the reservoir level, and make everything visible locally and from a phone, without depending on the network to keep the plants safe.</p></div>
 </section>
 <section id="system"><h2><span class="num">02</span>System</h2><div class="table-scroll"><table class="data"><thead><tr><th>Function</th><th>Implementation</th></tr></thead><tbody><tr><td>Temperature / humidity</td><td>DHT11</td></tr><tr><td>Reservoir level</td><td>Ultrasonic time-of-flight, converted to a percentage of tank height</td></tr><tr><td>Ventilation</td><td>Five axial fans (three rear, one on each side), switched by the controller</td></tr><tr><td>Humidification</td><td>5 V water atomizer, switched by the controller</td></tr><tr><td>Local display</td><td>16×2 I²C LCD, e.g. <code>Tmp: 22C WL:40%</code> / <code>TOO WET</code></td></tr><tr><td>Remote monitoring</td><td>ESP32 web server on port 80: dashboard at <code>/</code>, JSON at <code>/data</code></td></tr><tr><td>Mobile</td><td>Android app built in Android Studio for viewing the readings</td></tr></tbody></table></div></section>
-<section id="build"><h2><span class="num">03</span>Build</h2><div class="figs three"><figure class="figure"><a href="../assets/img/hydro-enclosure.jpg"><img src="../assets/img/hydro-enclosure.jpg" alt="Modified enclosure with five fans" loading="lazy"></a><figcaption>Modified enclosure: three rear fans, one on each side, and the ceiling grow-light panel.</figcaption></figure><figure class="figure"><a href="../assets/img/hydro-sensor.jpg"><img src="../assets/img/hydro-sensor.jpg" alt="DHT11 sensor above the growing channels" loading="lazy"></a><figcaption>DHT11 sensor mounted above the PVC growing channels.</figcaption></figure><figure class="figure"><a href="../assets/img/hydro-lcd.jpg"><img src="../assets/img/hydro-lcd.jpg" alt="LCD showing temperature, water level and status" loading="lazy"></a><figcaption>Front LCD: 22 °C, water level 40%, and a TOO WET status.</figcaption></figure><figure class="figure"><a href="../assets/img/hydro-reservoir.jpg"><img src="../assets/img/hydro-reservoir.jpg" alt="External reservoir under the chamber" loading="lazy"></a><figcaption>External reservoir below the chamber.</figcaption></figure><figure class="figure"><a href="../assets/img/hydro-esp32.jpg"><img src="../assets/img/hydro-esp32.jpg" alt="ESP32 controller on a breadboard" loading="lazy"></a><figcaption>ESP32 controller (breadboard build).</figcaption></figure></div></section>
+<section id="build"><h2><span class="num">03</span>Build</h2><div class="figs three"><figure class="figure"><a href="hydro-enclosure.jpg"><img src="hydro-enclosure.jpg" alt="Modified enclosure with five fans" loading="lazy"></a><figcaption>Modified enclosure: three rear fans, one on each side, and the ceiling grow-light panel.</figcaption></figure><figure class="figure"><a href="hydro-sensor.jpg"><img src="hydro-sensor.jpg" alt="DHT11 sensor above the growing channels" loading="lazy"></a><figcaption>DHT11 sensor mounted above the PVC growing channels.</figcaption></figure><figure class="figure"><a href="hydro-lcd.jpg"><img src="hydro-lcd.jpg" alt="LCD showing temperature, water level and status" loading="lazy"></a><figcaption>Front LCD: 22 °C, water level 40%, and a TOO WET status.</figcaption></figure><figure class="figure"><a href="hydro-reservoir.jpg"><img src="hydro-reservoir.jpg" alt="External reservoir under the chamber" loading="lazy"></a><figcaption>External reservoir below the chamber.</figcaption></figure><figure class="figure"><a href="hydro-esp32.jpg"><img src="hydro-esp32.jpg" alt="ESP32 controller on a breadboard" loading="lazy"></a><figcaption>ESP32 controller (breadboard build).</figcaption></figure></div></section>
 <section id="control-logic"><h2><span class="num">04</span>Control logic</h2><div class="table-scroll"><table class="data"><thead><tr><th>Loop</th><th>Turn on</th><th>Turn off</th><th>Band</th></tr></thead><tbody><tr><td>Ventilation (fans)</td><td>T ≥ 26 °C</td><td>T ≤ 20 °C</td><td>6 °C</td></tr><tr><td>Humidification (atomizer)</td><td>RH ≤ 60%</td><td>RH ≥ 90%</td><td>30 %RH</td></tr></tbody></table></div><div class="prose"><p>Both loops are on/off controllers with a hysteresis band, which keeps the fans and atomizer from chattering around a single setpoint. Reservoir level is computed from the echo time as d = c·t/2 and L = 100·(H − d)/H with a 16.7 cm tank height; the original controller flagged low water at 30%.</p></div></section>
 <section id="telemetry"><h2><span class="num">05</span>Telemetry</h2><div class="prose"><p><code>GET /data</code> returns the current readings as JSON with the keys <code>temperature</code> (°C), <code>humidity</code> (%), and <code>waterLevel</code> (%), which the dashboard and the mobile app read. Regulation runs on the controller; the network is only an observation layer.</p></div></section>
 <section id="evolution"><h2><span class="num">06</span>Evolution</h2><div class="table-scroll"><table class="data"><thead><tr><th>When</th><th>Milestone</th></tr></thead><tbody><tr><td>Jun 2023</td><td>Arduino controller complete: DHT11, ultrasonic level, LCD, buzzer alarm, fan control</td></tr><tr><td>Oct 2024</td><td>Migrated to ESP32; added atomizer control and an I²C LCD</td></tr><tr><td>Nov 2024</td><td>Web dashboard, JSON endpoint, and Android monitoring app</td></tr></tbody></table></div></section>
